@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react';
-import {FolderOpen,Users,ExternalLink} from 'lucide-react';
+import {FolderOpen,Users} from 'lucide-react';
 import {supabase} from '../lib/supabase';
 type Engagement={id:string;organization_id:string;status:string;payment_confirmed_at:string|null;client_organizations:{name:string}|null};
 export function TeamHome(){const [items,setItems]=useState<Engagement[]>([]),[reviews,setReviews]=useState<{id:string;engagement_id:string;title:string;status:string;current_version:number}[]>([]),[selected,setSelected]=useState(''),[title,setTitle]=useState(''),[assetType,setAssetType]=useState('Video'),[url,setUrl]=useState(''),[notes,setNotes]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false),[clientName,setClientName]=useState(''),[service,setService]=useState('Brand strategy'),[paid,setPaid]=useState(false),[kickoffLink,setKickoffLink]=useState(''),[inviteEmail,setInviteEmail]=useState(''),[inviteEngagement,setInviteEngagement]=useState('');
