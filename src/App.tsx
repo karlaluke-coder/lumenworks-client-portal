@@ -3,6 +3,7 @@ import type { Session } from '@supabase/supabase-js';
 import { Navigate, Route, Routes, Link, useNavigate } from 'react-router-dom';
 import { configured, supabase } from './lib/supabase';
 import { Login } from './pages/Login';
+import { AcceptInvite } from './pages/AcceptInvite';
 import { ForgotPassword, ResetPassword } from './pages/PasswordReset';
 import { ClientHome } from './pages/ClientHome';
 import { TeamHome } from './pages/TeamHome';
@@ -33,6 +34,7 @@ function Portal() {
   }, [session]);
   if (!configured) return <div className="center"><div className="panel"><h1>Portal foundation ready</h1><p>Configure the Supabase environment variables to enable secure sign-in. No demo client data is connected.</p></div></div>;
   if (loading || checkingRole) return <div className="center">Loading your secure workspace…</div>;
+  if (window.location.pathname === '/accept-invite') return <AcceptInvite session={session} />;
   if (window.location.pathname === '/reset-password') return <ResetPassword recoveryReady={recoveryReady} />;
   if (!session) return <Routes><Route path="/forgot-password" element={<ForgotPassword/>}/><Route path="*" element={<Login/>}/></Routes>;
   return <div className="app"><header><Link className="logo" to="/">lumenworks <span>/ client space</span></Link><button onClick={async()=>{await supabase?.auth.signOut();navigate('/login');}}>Sign out</button></header><main><Routes><Route path="/" element={isTeam?<TeamHome/>:<ClientHome userId={session.user.id}/>}/><Route path="*" element={<Navigate to="/" replace/>}/></Routes></main></div>;
